@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Condensed&display=swap"rel="stylesheet">
+    <link rel="stylesheet" href="dist/css/index.css">
+    <script src="./src/js/functions.js" defer></script>
+    <title>Clean weather</title>
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter your city name"
+            spellcheck="false">
+            <button type="button"><img src="./src/assests/search-svgrepo-com(1).svg"></button>
+        </div>
+        <div class="weather">
+            <img class="weather-icon" src="./src/assests/clear-cloudy.svg">
+            <h1 class="temp">10°c</h1>
+            <h2 class="city">Mexico city</h2>
+            <p class="feels_like"> Feels like 14°c</p>
+            <div class="info">
+                <div class="sub">
+                    <img src="./src/assests/hot.svg">
+                    <p>Highest</p>
+                    <p class="highest">30°c</p>
+                </div>
+                <div class="sub">
+                    <img src="./src/assests/cold.svg">
+                    <p>Lowest</p>
+                    <p class="lowest">5°c</p>
+                </div>
+            </div>
+            <div class="details">
+                <div class="col">
+                    <img src="./src/assests/drop-svgrepo-com(1).svg">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="./src/assests/wind.svg">
+                    <div>
+                        <p class="wind">15 km/h</p>
+                        <p>Wind speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

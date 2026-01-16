@@ -1,0 +1,76 @@
+@use './variables' as *;
+
+@mixin color-var($name) {
+    color: var(--#{$name});
+}
+
+@mixin bg-var($name) {
+    background-color: var(--#{$name});
+}
+
+
+
+
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == 'phone' {
+        @media (max-width: $mobile) {
+            @content;
+        }
+    } @else if $breakpoint == 'tablet' {
+        @media (min-width: $tablet) {
+            @content;
+        }
+    } @else if $breakpoint == 'desktop' {
+        @media (min-width: $desktop) {
+            @content;
+        }
+    }
+}
+
+@mixin apply-light-theme {
+    --color-bg: #{$light-bg};
+    --color-text: #{$light-text};
+}
+
+@mixin apply-dark-theme {
+    --color-bg: #{$dark-bg};
+    --color-text: #{$dark-text};
+
+}
+
+// 2. Aplicación de la lógica
+:root {
+    // A. Estado por defecto (Tema Claro)
+    @include apply-light-theme;
+
+    // B. Detectar preferencia del sistema (Tema Oscuro Automático)
+    @media (prefers-color-scheme: dark) {
+        @include apply-dark-theme;
+    }
+}
+
+// C. Overrides Manuales (Mayor especificidad)
+// Esto permite que el usuario fuerce un tema con un botón, ignorando su sistema
+:root[data-theme='light'] {
+    @include apply-light-theme;
+}
+
+:root[data-theme='dark'] {
+    @include apply-dark-theme;
+}
+
+@mixin apply-dark-mode-logic {
+    // CASO 1: El usuario FORZÓ el modo oscuro manualmente (botón)
+    // Esto ocurre fuera de la media query, así que siempre funciona.
+    :root[data-theme='dark'] & {
+        @content;
+    }
+
+    // CASO 2: Automático por sistema
+    // Solo se activa si el sistema es oscuro Y el usuario no forzó 'light'
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) & {
+            @content;
+        }
+    }
+}
