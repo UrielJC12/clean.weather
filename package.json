@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
-  "author": "",
+  "author": "Uriel Javier Carreño, urieljavier236@gmail.com",
   "type": "commonjs",
   "main": "gulpfile.js",
   "scripts": {
